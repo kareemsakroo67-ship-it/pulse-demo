@@ -117,3 +117,6 @@ html[dir="rtl"] body{font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,Arial,sans
 html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] h4,html[dir="rtl"] .kpi b{letter-spacing:0}
 html[dir="rtl"] .kpi span,html[dir="rtl"] th,html[dir="rtl"] .pill,html[dir="rtl"] .kcol h4,html[dir="rtl"] .field label{letter-spacing:0;text-transform:none;font-size:11.5px}
 html[dir="rtl"] .drawer{inset-inline-start:auto;inset-inline-end:0}
+
+/* the demo bar sits above the two-column shell, so it must span both columns */
+.app > .demo{grid-column:1/-1}
