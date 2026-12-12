@@ -68,7 +68,7 @@ function money(n){return num(n)+' '+(L==='ar'?'ج.م':'EGP')}
 function kk(n){ if(L==='ar'){ if(n>=1e6)return num((n/1e6).toFixed(1))+' مليون'; if(n>=1000)return num(Math.round(n/1000))+' ألف'; return num(n);} return n>=1000000?(n/1000000).toFixed(1)+'M':n>=1000?Math.round(n/1000)+'k':n}
 function setLang(l){L=l;S.set('lang',l);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';render()}
 
-function db(){let d=S.get('db',null);if(!d){d=JSON.parse(JSON.stringify(SEED));S.set('db',d)}return d}
+function db(){let d=S.get('db',null);if(!d||!d.customers||!d.customers.length||d.customers[0].nameAr===undefined){d=JSON.parse(JSON.stringify(SEED));S.set('db',d)}return d}
 function save(d){S.set('db',d)}
 function cust(id){return db().customers.find(c=>c.id===id)}
 function dateFrom(days){const d=new Date();d.setDate(d.getDate()+days);return d}
