@@ -205,6 +205,7 @@ function render(){
   else if(h==='tasks')html=tasks();
   else if(h==='reports')html=reports();
   else html=dashboard();
+  const _b=document.querySelector('.demo');if(_b)document.documentElement.style.setProperty('--demoh',_b.offsetHeight+'px');
   $('#app').innerHTML=`<div class="demo"><b>PULSE</b> · ${t('bar')} <button class="lang" id="langBtn">${t('langBtn')}</button></div>${html}<div class="toast" id="toast"></div>`;
 
   if($('#langBtn'))$('#langBtn').onclick=()=>setLang(L==='ar'?'en':'ar');
